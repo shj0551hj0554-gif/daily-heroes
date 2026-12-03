@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="daily-heroes-version" content="2026.12.03.7"><title>데일리 히어로즈</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#101a45"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="daily-heroes-version" content="2026.12.03.8"><title>데일리 히어로즈</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#101a45"><meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1a45;--card:#1b2b6b;--tx:#ffffff;--sub:#c9d3ff;--pri:#ff9a4d;--pri2:#2e4396;--ok:#4cd07a;--warn:#ffd23f;--bad:#ff6b6b;--bd:#566fd0;--gray:#2c4194;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -601,4 +601,13 @@ setInterval(refreshDate,1000);document.addEventListener('visibilitychange',refre
 render();
 requestAnimationFrame(()=>document.getElementById('launch')?.remove());
 setTimeout(()=>checkAppUpdate(),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppUpdate()});window.addEventListener('focus',()=>checkAppUpdate());setInterval(()=>{if(!document.hidden)checkAppUpdate()},300000);
-</script></body></html>
+</script><script>
+// Suppress single-finger double-tap zoom, preserving pinch and normal clicks.
+(()=>{let last=null,start=null,multi=false;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1){multi=true;last=null;start=null;return;}if(multi)return;const t=e.touches[0];start={x:t.clientX,y:t.clientY,time:Date.now()};},{passive:true,capture:true});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1){multi=true;last=null;start=null;}else if(start&&Math.hypot(e.touches[0].clientX-start.x,e.touches[0].clientY-start.y)>12){start=null;last=null;}},{passive:true,capture:true});
+document.addEventListener('touchcancel',()=>{last=null;start=null;multi=false;},{passive:true,capture:true});
+document.addEventListener('touchend',e=>{if(multi){if(!e.touches.length)multi=false;return;}if(!start||e.touches.length||Date.now()-start.time>300){last=null;start=null;return;}const t=e.changedTouches[0],now=Date.now();if(last&&now-last.time<350&&Math.hypot(t.clientX-last.x,t.clientY-last.y)<30){if(e.cancelable&&!e.defaultPrevented&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();e.target.click();}last=null;}else last={x:t.clientX,y:t.clientY,time:now};start=null;},{passive:false,capture:true});
+})();
+</script>
+</body></html>
