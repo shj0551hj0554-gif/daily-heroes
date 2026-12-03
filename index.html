@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="daily-heroes-version" content="2026.12.03.5"><title>데일리 히어로즈</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#101a45"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="daily-heroes-version" content="2026.12.03.7"><title>데일리 히어로즈</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#101a45"><meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1a45;--card:#1b2b6b;--tx:#ffffff;--sub:#c9d3ff;--pri:#ff9a4d;--pri2:#2e4396;--ok:#4cd07a;--warn:#ffd23f;--bad:#ff6b6b;--bd:#566fd0;--gray:#2c4194;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -80,9 +80,13 @@ button.g:has(.pf){background:#eef1ff;border:2px solid #c3cdf5}
 .pbox::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0a113a66,#0a113a22);pointer-events:none}
 .pbox>*{position:relative}.pbox .sub{color:#eef1ff}.pbox h2,.pbox h3{color:#fff;text-shadow:0 1px 5px #000a}.pbox .bar{background:rgba(0,0,0,.35)}
 .pc>button[data-pet]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-textarea{font-family:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:2px solid #b9c5f5;background:#fff;color:#1c2563;resize:vertical;box-sizing:border-box}input[type=date],input[type=time]{min-width:0}#launch{position:fixed;inset:0;z-index:99999;background:#101a45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#ffe6a0}#launch img{width:110px;height:110px;border-radius:24px}#launch i{width:30px;height:30px;border:3px solid #354680;border-top-color:#ffe6a0;border-radius:50%;animation:launchspin 1s linear infinite}@keyframes launchspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#launch i{animation:none}}</style></head><body><div id="launch" role="status"><img src="icon-192.png" alt=""><h2>데일리 히어로즈</h2><i></i><span>모험을 준비하고 있어요</span></div><script>setTimeout(()=>document.getElementById('launch')?.remove(),12000)</script>
+textarea{font-family:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:2px solid #b9c5f5;background:#fff;color:#1c2563;resize:vertical;box-sizing:border-box}input[type=date],input[type=time]{min-width:0}#launch{position:fixed;inset:0;z-index:99999;background:#101a45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#ffe6a0}#launch img{width:110px;height:110px;border-radius:24px}#launch i{width:30px;height:30px;border:3px solid #354680;border-top-color:#ffe6a0;border-radius:50%;animation:launchspin 1s linear infinite}@keyframes launchspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#launch i{animation:none}}
+html, body { touch-action: manipulation; }
+button, input, textarea, select, a { touch-action: manipulation; }
+</style></head><body><div id="launch" role="status"><img src="icon-192.png" alt=""><h2>데일리 히어로즈</h2><i></i><span>모험을 준비하고 있어요</span></div><script>setTimeout(()=>document.getElementById('launch')?.remove(),12000)</script>
 <div id="wp"></div><div class="wrap" id="app"></div>
 <nav id="nav"></nav><div id="md" onclick="if(event.target===this)closeM()"></div><div id="ov"><div class="card"><h2 id="ft"></h2><canvas id="fc" class="cv" width="1280" height="624"></canvas><button id="fb" onclick="F=null;ov.style.display='none'">건너뛰기</button></div></div>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -540,7 +544,7 @@ function bkCopy(){const t=document.getElementById('bkt');t.focus();t.select();le
 function bkRestore(){modal(`<h2>📥 백업 복원</h2><div class="sub" style="margin-bottom:8px">백업 코드를 붙여넣어 주세요. 지금 기록은 백업 내용으로 바뀌어요.</div><textarea id="bkr" placeholder="RQ1:..." style="width:100%;height:120px;font-size:11px"></textarea><div class="row" style="margin-top:10px"><button class="sp" onclick="bkDo()">복원하기</button><button class="g" onclick="closeM()">취소</button></div>`)}
 function bkDo(){const v=(document.getElementById('bkr').value||'').trim();let o;try{if(!v.startsWith('RQ1:'))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!o||!Array.isArray(o.routines)||typeof o.log!=='object'||!o.name)throw 0;o.ts=Date.now()}catch(e){return toast('올바른 백업 코드가 아니에요')}
 ask('현재 기록을 백업 내용으로 덮어쓸까요?<div class="sub" style="margin-top:6px">되돌릴 수 없어요</div>',()=>{try{localStorage.setItem('rq',JSON.stringify(o))}catch(e){return toast('복원에 실패했어요')}location.reload()})}
-function bkCard(){return `<div class="card"><h3>⚙️ 설정</h3><div class="sub" style="margin:-4px 0 8px">${cloudNote()}</div><div style="display:grid;gap:8px">${accountCard()}<div class="sub">앱 버전 ${APP_VERSION}</div><button class="g" onclick="checkAppUpdate(true)">🔄 최신 버전 확인</button><button class="g" onclick="bkOpen()">💾 데이터 백업·복원</button><button class="g" onclick="tour(0)">📖 소개 다시 보기</button><button class="g" onclick="resetAll()">🗑️ 기록 전체 초기화</button></div></div>`}
+function bkCard(){return `<div class="card"><h3>⚙️ 설정</h3><div class="sub" style="margin:-4px 0 8px">${cloudNote()}</div><div style="display:grid;gap:8px">${accountCard()}<button class="g" onclick="enablePushTest()">🔔 푸시 알림 연결 테스트</button><div class="sub">앱 버전 ${APP_VERSION}</div><button class="g" onclick="checkAppUpdate(true)">🔄 최신 버전 확인</button><button class="g" onclick="bkOpen()">💾 데이터 백업·복원</button><button class="g" onclick="tour(0)">📖 소개 다시 보기</button><button class="g" onclick="resetAll()">🗑️ 기록 전체 초기화</button></div></div>`}
 const TOURP=[
 {e:'🎯',h:'루틴을 완료하고 경험치를 모아요',v:()=>`<div class="item done" style="justify-content:center;border:0"><button class="ck on">✓</button><div class="t" style="text-decoration:none;opacity:1">7시 전 기상</div><span class="st">🔥 3일 연속</span></div>`,b:'루틴 하나에 <b>20XP</b>, 오늘 퀘스트를 모두 끝내면 <b>+30XP</b> 🎁<br>하루 최대 300XP까지 얻을 수 있어요.<br>연속으로 성공하면 보너스 XP와 꾸미기 포인트!'},
 {e:'⚔️',h:'레벨이 오르면 보스와 싸워요',v:()=>`<div class="row" style="justify-content:center;gap:2px">${ORD.map(k=>profHTML('c:'+k,46)).join('')}</div>`,b:'영웅 6명이 보스에게 달려가 함께 싸워요.<br>레벨이 오를수록 새로운 지역과 보스가 나와요!'},
@@ -571,6 +575,22 @@ async function groupOpen(id){let g=guildGroups.find(x=>x.id===id);if(!g)return;t
 async function groupLeave(id){try{let ref=DB.doc('guildGroups/'+id+'/states/'+UID),r=await ref.get();await ref.set({status:'left',dates:r.exists?r.data().dates:[]});let local=S.routines.find(x=>x.id==='guild_'+id);if(local){scheduleChange(local,false,local.days);local.arch=1;save()}closeM();render()}catch(e){toast('탈퇴 실패')}}
 async function challengeMark(id){try{let ref=DB.doc('guildGroups/'+id+'/states/'+UID),r=await ref.get(),v=r.data();if(v.status!=='joined')return;let dates=v.dates.includes(TODAY)?v.dates.filter(d=>d!==TODAY):[...v.dates,TODAY];await ref.update({dates});groupOpen(id)}catch(e){toast('기록 실패')}}
 async function guildSync(id){if(!DB||!id.startsWith('guild_'))return;try{let ref=DB.doc('guildGroups/'+id.slice(6)+'/states/'+UID),r=await ref.get();if(!r.exists||r.data().status!=='joined')return;let dates=r.data().dates.filter(d=>d!==TODAY);if(S.log[TODAY]?.[id])dates.push(TODAY);await ref.update({dates})}catch(e){toast('공동 기록 동기화 실패')}}
+
+
+let pushSDK=null, pushInitError=false;
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+window.OneSignalDeferred.push(async function(os){
+ try { await os.init({appId:"4865a7d4-ee08-4513-bec7-a8d90a0530f0",safari_web_id:"web.onesignal.auto.35c3b21f-3634-4ed2-bd52-fd09e2637415",serviceWorkerPath:"/daily-heroes/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/daily-heroes/"},autoResubscribe:true}); pushSDK=os; } catch(e){pushInitError=true;console.error(e);}
+});
+async function enablePushTest(){
+ if(!pushSDK)return toast(pushInitError?'푸시 초기화 실패':'푸시 연결 준비 중이에요. 잠시 후 다시 시도해 주세요.',5000);
+ try { if(!pushSDK.Notifications.isPushSupported())return toast('아이폰은 홈 화면에 추가한 앱에서 실행해 주세요.',6000);
+ await pushSDK.Notifications.requestPermission();
+ if(!pushSDK.Notifications.permission)return toast('알림 권한을 허용해 주세요.',5000);
+ await pushSDK.User.PushSubscription.optIn();
+ toast('알림 권한 허용 완료! OneSignal에서 구독 상태를 확인해 주세요.',6000);
+ }catch(e){console.error(e);toast('푸시 연결 실패. 알림 권한과 인터넷을 확인해 주세요.',5000);}
+}
 
 const APP_VERSION=document.querySelector('meta[name="daily-heroes-version"]').content;
 let updateChecking=false, updateAvailable='', lastUpdateCheck=0;
